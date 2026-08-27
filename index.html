@@ -435,16 +435,18 @@
   "use strict";
 
   // ---------- storage (localStorage-backed, same shape as window.storage) ----------
+  // 사이트별 localStorage 공간을 분리해 다른 과목과 데이터가 섞이지 않도록 함
+  const STORAGE_PREFIX = 'hanji-';
   const storage = {
     async get(key){
       try{
-        const v = localStorage.getItem(key);
+        const v = localStorage.getItem(STORAGE_PREFIX + key);
         return v===null ? null : { key, value:v };
       }catch(e){ return null; }
     },
     async set(key, value){
       try{
-        localStorage.setItem(key, value);
+        localStorage.setItem(STORAGE_PREFIX + key, value);
         return { key, value };
       }catch(e){ return null; }
     }
@@ -1468,7 +1470,7 @@
   window.addEventListener('beforeinstallprompt', (e)=>{
     e.preventDefault();
     deferredInstallPrompt = e;
-    if(localStorage.getItem('install-banner-dismissed')!=='1'){
+    if(localStorage.getItem(STORAGE_PREFIX + 'install-banner-dismissed')!=='1'){
       document.getElementById('installBanner').classList.add('show');
     }
   });
@@ -1481,7 +1483,7 @@
   };
   document.getElementById('installClose').onclick = ()=>{
     document.getElementById('installBanner').classList.remove('show');
-    localStorage.setItem('install-banner-dismissed','1');
+    localStorage.setItem(STORAGE_PREFIX + 'install-banner-dismissed','1');
   };
   if('serviceWorker' in navigator){
     window.addEventListener('load', ()=>{
