@@ -436,6 +436,7 @@
 
   // ---------- storage (localStorage-backed, same shape as window.storage) ----------
   // 사이트별 localStorage 공간을 분리해 다른 과목과 데이터가 섞이지 않도록 함
+  // HANJI site-specific localStorage namespace
   const STORAGE_PREFIX = 'hanji-';
   const storage = {
     async get(key){
@@ -1487,7 +1488,7 @@
   };
   if('serviceWorker' in navigator){
     window.addEventListener('load', ()=>{
-      navigator.serviceWorker.register('sw.js').catch(()=>{});
+      navigator.serviceWorker.register('sw.js?site=hanji').catch(()=>{});
     });
   }
 
