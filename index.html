@@ -453,14 +453,35 @@
     }
   };
 
-  const UNIT_IDS = [1,2,3,4,5];
-  const UNIT_COLORS = {1:'--u1',2:'--u2',3:'--u3',4:'--u4',5:'--u5'};
+  const UNIT_IDS = [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16];
+
+  // 16개 단원을 지원하도록 구성하고, 기존 5가지 색상을 순환해서 사용
+  const UNIT_COLORS = {
+    1:'--u1', 2:'--u2', 3:'--u3', 4:'--u4', 5:'--u5',
+    6:'--u1', 7:'--u2', 8:'--u3', 9:'--u4', 10:'--u5',
+    11:'--u1', 12:'--u2', 13:'--u3', 14:'--u4', 15:'--u5',
+    16:'--u1'
+  };
+
+  // 한국지리 단원은 사용자가 원하는 교과서/학교 진도에 맞춰
+  // 화면에서 직접 이름을 바꿀 수 있도록 기본적으로 1~16단원으로 설정
   const DEFAULT_NAMES = {
-    1:'사회·문화 현상의 탐구',
-    2:'개인과 사회 구조',
-    3:'문화와 일상생활',
-    4:'사회 계층과 불평등',
-    5:'현대의 사회 변동'
+    1:'1단원',
+    2:'2단원',
+    3:'3단원',
+    4:'4단원',
+    5:'5단원',
+    6:'6단원',
+    7:'7단원',
+    8:'8단원',
+    9:'9단원',
+    10:'10단원',
+    11:'11단원',
+    12:'12단원',
+    13:'13단원',
+    14:'14단원',
+    15:'15단원',
+    16:'16단원'
   };
   const PAGE_SIZE = 80;
 
@@ -575,9 +596,18 @@
     page: 'memo',
     activeUnit: 1,
     names: Object.assign({}, DEFAULT_NAMES),
-    items: {1:[],2:[],3:[],4:[],5:[]},
-    best: {1:null,2:null,3:null,4:null,5:null},
-    blankBest: {1:null,2:null,3:null,4:null,5:null},
+    items: {
+      1:[],2:[],3:[],4:[],5:[],6:[],7:[],8:[],
+      9:[],10:[],11:[],12:[],13:[],14:[],15:[],16:[]
+    },
+    best: {
+      1:null,2:null,3:null,4:null,5:null,6:null,7:null,8:null,
+      9:null,10:null,11:null,12:null,13:null,14:null,15:null,16:null
+    },
+    blankBest: {
+      1:null,2:null,3:null,4:null,5:null,6:null,7:null,8:null,
+      9:null,10:null,11:null,12:null,13:null,14:null,15:null,16:null
+    },
     renamingUnit: null,
     noteOpen: false,
     draftAnswer: null,
